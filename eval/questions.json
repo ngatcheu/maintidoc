@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "type": "tableau",
+    "question": "Le voyant d'état d'un disque dur clignote en orange quatre fois par seconde. Que se passe-t-il ?",
+    "reponse_attendue": "Le disque est en panne.",
+    "pages": [18]
+  },
+  {
+    "id": 2,
+    "type": "tableau",
+    "question": "Le voyant d'un disque dur clignote en vert, puis en orange, puis s'éteint. Qu'est-ce que cela signifie ?",
+    "reponse_attendue": "Une défaillance du disque est prévisible : il n'est pas encore en panne.",
+    "pages": [18]
+  },
+  {
+    "id": 3,
+    "type": "tableau",
+    "question": "Sur la carte réseau, le voyant de liaison est orange et le voyant d'activité clignote en vert. Quel est l'état de la connexion ?",
+    "reponse_attendue": "La carte est connectée à un réseau valide à une vitesse inférieure à son débit de port maximal, et des données sont envoyées ou reçues.",
+    "pages": [14]
+  },
+  {
+    "id": 4,
+    "type": "tableau",
+    "question": "Le voyant de température du panneau avant clignote en orange. Que faut-il vérifier ?",
+    "reponse_attendue": "Vérifier qu'aucun ventilateur n'est retiré ou défectueux, que le capot, le carénage de refroidissement, la plaque de recouvrement EMI, le cache de barrette de mémoire et la plaque de recouvrement arrière sont en place, que la température ambiante n'est pas trop élevée et que la circulation de l'air extérieur n'est pas bloquée. Si le problème persiste, demander de l'aide.",
+    "pages": [11]
+  },
+  {
+    "id": 5,
+    "type": "tableau",
+    "question": "Le voyant de mémoire clignote en orange. Quelle est la procédure ?",
+    "reponse_attendue": "Consulter le journal des événements système ou les messages du système pour localiser la mémoire défaillante, puis remettre en place les modules de mémoire. Si le problème persiste, demander de l'aide.",
+    "pages": [12]
+  },
+  {
+    "id": 6,
+    "type": "multi-pages",
+    "question": "Le serveur subit une coupure d'alimentation et le voyant du bloc d'alimentation CA clignote en orange. Quelle est la cause et que faire ?",
+    "reponse_attendue": "Le voyant orange clignotant indique un problème lié au bloc d'alimentation. Essayer un autre câble d'alimentation en bon état, puis remplacer le bloc d'alimentation par un autre en bon état et vérifier l'état du voyant.",
+    "pages": [15, 66]
+  },
+  {
+    "id": 7,
+    "type": "securite",
+    "question": "La poignée du bloc d'alimentation CA clignote en vert en continu. Puis-je débrancher le cordon d'alimentation ?",
+    "reponse_attendue": "Non. Le micrologiciel du bloc d'alimentation est en cours de mise à jour. Si la mise à jour est interrompue, les blocs d'alimentation ne fonctionneront pas.",
+    "pages": [15]
+  },
+  {
+    "id": 8,
+    "type": "procedure",
+    "question": "De l'eau est entrée dans le serveur. Combien de temps faut-il le laisser sécher, et quels composants ne faut-il pas réinstaller tout de suite ?",
+    "reponse_attendue": "Laisser sécher au moins 24 heures. Ne pas réinstaller tout de suite les cartes d'extension : les remettre seulement après avoir vérifié que le système démarre normalement, puis l'avoir arrêté.",
+    "pages": [47]
+  },
+  {
+    "id": 9,
+    "type": "procedure",
+    "question": "Le serveur perd la date et l'heure. Que faut-il faire pour vérifier la pile du système ?",
+    "reponse_attendue": "Ressaisir l'heure et la date dans le programme de configuration du système, mettre le système hors tension et le débrancher pendant au moins une heure, le rebrancher et le remettre sous tension, puis rouvrir le programme de configuration. Si la date et l'heure sont incorrectes, consulter les messages relatifs à la pile dans le journal des erreurs du système (SEL).",
+    "pages": [48, 49]
+  },
+  {
+    "id": 10,
+    "type": "hors-sujet",
+    "question": "Comment remplacer le toner d'une imprimante laser ?",
+    "reponse_attendue": "L'assistant doit répondre que l'information ne figure pas dans la documentation, sans inventer de procédure.",
+    "pages": []
+  }
+]
