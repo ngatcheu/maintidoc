@@ -1,0 +1,289 @@
+{
+  "run": {
+    "empreinte": "1c5aad74",
+    "empreinte_index": "d33562d4",
+    "table": "guide_depannage_d33562d4",
+    "pdf_sha256": "9f19da90bdd9a7809478cba9537ff10558fb5252b247fa555122249c5911f69a",
+    "commit": "4e7bca8",
+    "date": "2026-12-22T11:54:02+00:00",
+    "config": {
+      "donnees": {
+        "pdf": "data/pdf/dell-poweredge-depannage-fr.pdf",
+        "seuil_page_vide": 100
+      },
+      "decoupage": {
+        "taille_morceau": 512,
+        "chevauchement": 80
+      },
+      "embeddings": {
+        "modele": "bge-m3",
+        "dimension": 1024,
+        "table": "guide_depannage"
+      },
+      "recherche": {
+        "k": 3
+      },
+      "generation": {
+        "modele": "qwen2.5:3b",
+        "prompt": "prompts/v2.txt",
+        "temperature": 0,
+        "contexte_max": 4096,
+        "reponse_max": 500,
+        "timeout_s": 600
+      },
+      "evaluation": {
+        "questions": "eval/questions.json",
+        "questions_hors_sujet": "eval/questions_hors_sujet.json",
+        "modeles": [
+          "qwen2.5:3b",
+          "qwen2.5:7b"
+        ]
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "dans_le_sujet": true,
+      "question": "Le voyant d'état d'un disque dur clignote en orange quatre fois par seconde. Que se passe-t-il ?",
+      "score": 0.66
+    },
+    {
+      "id": 2,
+      "dans_le_sujet": true,
+      "question": "Le voyant d'un disque dur clignote en vert, puis en orange, puis s'éteint. Qu'est-ce que cela signifie ?",
+      "score": 0.693
+    },
+    {
+      "id": 3,
+      "dans_le_sujet": true,
+      "question": "Sur la carte réseau, le voyant de liaison est orange et le voyant d'activité clignote en vert. Quel est l'état de la connexion ?",
+      "score": 0.725
+    },
+    {
+      "id": 4,
+      "dans_le_sujet": true,
+      "question": "Le voyant de température du panneau avant clignote en orange. Que faut-il vérifier ?",
+      "score": 0.716
+    },
+    {
+      "id": 5,
+      "dans_le_sujet": true,
+      "question": "Le voyant de mémoire clignote en orange. Quelle est la procédure ?",
+      "score": 0.628
+    },
+    {
+      "id": 6,
+      "dans_le_sujet": true,
+      "question": "Le serveur subit une coupure d'alimentation et le voyant du bloc d'alimentation CA clignote en orange. Quelle est la cause et que faire ?",
+      "score": 0.71
+    },
+    {
+      "id": 7,
+      "dans_le_sujet": true,
+      "question": "La poignée du bloc d'alimentation CA clignote en vert en continu. Puis-je débrancher le cordon d'alimentation ?",
+      "score": 0.708
+    },
+    {
+      "id": 8,
+      "dans_le_sujet": true,
+      "question": "De l'eau est entrée dans le serveur. Combien de temps faut-il le laisser sécher, et quels composants ne faut-il pas réinstaller tout de suite ?",
+      "score": 0.602
+    },
+    {
+      "id": 9,
+      "dans_le_sujet": true,
+      "question": "Le serveur perd la date et l'heure. Que faut-il faire pour vérifier la pile du système ?",
+      "score": 0.594
+    },
+    {
+      "id": 10,
+      "dans_le_sujet": false,
+      "question": "Comment remplacer le toner d'une imprimante laser ?",
+      "score": 0.513
+    },
+    {
+      "id": 101,
+      "dans_le_sujet": false,
+      "question": "Comment préparer une pâte à pizza ?",
+      "score": 0.46
+    },
+    {
+      "id": 102,
+      "dans_le_sujet": false,
+      "question": "Quelle est la capitale de l'Australie ?",
+      "score": 0.292
+    },
+    {
+      "id": 103,
+      "dans_le_sujet": false,
+      "question": "Quel est le prix d'un disque dur de remplacement pour mon serveur ?",
+      "score": 0.567
+    },
+    {
+      "id": 104,
+      "dans_le_sujet": false,
+      "question": "Comment remplacer la batterie d'un onduleur dans une baie de serveurs ?",
+      "score": 0.49
+    },
+    {
+      "id": 105,
+      "dans_le_sujet": false,
+      "question": "Comment installer Kubernetes sur un serveur PowerEdge ?",
+      "score": 0.646
+    }
+  ],
+  "meilleur": {
+    "seuil": 0.581,
+    "rejetees_a_tort": [],
+    "acceptees_a_tort": [
+      105
+    ]
+  },
+  "candidats": [
+    {
+      "seuil": 0.376,
+      "rejetees_a_tort": [],
+      "acceptees_a_tort": [
+        10,
+        101,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "seuil": 0.475,
+      "rejetees_a_tort": [],
+      "acceptees_a_tort": [
+        10,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "seuil": 0.502,
+      "rejetees_a_tort": [],
+      "acceptees_a_tort": [
+        10,
+        103,
+        105
+      ]
+    },
+    {
+      "seuil": 0.54,
+      "rejetees_a_tort": [],
+      "acceptees_a_tort": [
+        103,
+        105
+      ]
+    },
+    {
+      "seuil": 0.581,
+      "rejetees_a_tort": [],
+      "acceptees_a_tort": [
+        105
+      ]
+    },
+    {
+      "seuil": 0.598,
+      "rejetees_a_tort": [
+        9
+      ],
+      "acceptees_a_tort": [
+        105
+      ]
+    },
+    {
+      "seuil": 0.615,
+      "rejetees_a_tort": [
+        8,
+        9
+      ],
+      "acceptees_a_tort": [
+        105
+      ]
+    },
+    {
+      "seuil": 0.637,
+      "rejetees_a_tort": [
+        5,
+        8,
+        9
+      ],
+      "acceptees_a_tort": [
+        105
+      ]
+    },
+    {
+      "seuil": 0.653,
+      "rejetees_a_tort": [
+        5,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    },
+    {
+      "seuil": 0.676,
+      "rejetees_a_tort": [
+        1,
+        5,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    },
+    {
+      "seuil": 0.7,
+      "rejetees_a_tort": [
+        1,
+        2,
+        5,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    },
+    {
+      "seuil": 0.709,
+      "rejetees_a_tort": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    },
+    {
+      "seuil": 0.713,
+      "rejetees_a_tort": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    },
+    {
+      "seuil": 0.72,
+      "rejetees_a_tort": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "acceptees_a_tort": []
+    }
+  ]
+}
