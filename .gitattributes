@@ -1,6 +1,1 @@
-# Ces fichiers tournent sous Linux (WSL, conteneur) : toujours des fins de ligne LF,
-# quel que soit le réglage core.autocrlf de la machine
-*.sh       text eol=lf
-*.py       text eol=lf
-Dockerfile text eol=lf
-*.toml     text eol=lf
+...
