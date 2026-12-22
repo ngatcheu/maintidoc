@@ -27,4 +27,5 @@ timeout_s = 600             # le calcul est lent sans GPU
 
 [evaluation]
 questions = "eval/questions.json"
+questions_hors_sujet = "eval/questions_hors_sujet.json"
 modeles = ["qwen2.5:3b", "qwen2.5:7b"]   # comparés dans Colab

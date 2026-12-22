@@ -1,0 +1,7 @@
+[
+  {"id": 101, "type": "sans-rapport", "question": "Comment préparer une pâte à pizza ?"},
+  {"id": 102, "type": "sans-rapport", "question": "Quelle est la capitale de l'Australie ?"},
+  {"id": 103, "type": "proche", "question": "Quel est le prix d'un disque dur de remplacement pour mon serveur ?"},
+  {"id": 104, "type": "proche", "question": "Comment remplacer la batterie d'un onduleur dans une baie de serveurs ?"},
+  {"id": 105, "type": "proche", "question": "Comment installer Kubernetes sur un serveur PowerEdge ?"}
+]
