@@ -7,13 +7,15 @@ from llama_index.core.schema import BaseNode, Document
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 
+from config import CONFIG
 from extract import PDF, extraire_pages
 
-TAILLE_MORCEAU = 512  # en tokens
-CHEVAUCHEMENT = 80    # tokens répétés d'un morceau au suivant
+TAILLE_MORCEAU = CONFIG["decoupage"]["taille_morceau"]
+CHEVAUCHEMENT = CONFIG["decoupage"]["chevauchement"]
 
-# Le même modèle devra servir à vectoriser les questions
-embed_model = OllamaEmbedding(model_name="bge-m3", base_url=os.environ["OLLAMA_URL"])
+embed_model = OllamaEmbedding(
+    model_name=CONFIG["embeddings"]["modele"], base_url=os.environ["OLLAMA_URL"]
+)
 
 vector_store = PGVectorStore.from_params(
     host=os.environ["DB_HOST"],
@@ -21,8 +23,8 @@ vector_store = PGVectorStore.from_params(
     database="maintidoc",
     user="maintidoc",
     password=os.environ["POSTGRES_PASSWORD"],
-    table_name="guide_depannage",  # LlamaIndex crée la table data_guide_depannage
-    embed_dim=1024,  # taille des vecteurs de bge-m3
+    table_name=CONFIG["embeddings"]["table"],
+    embed_dim=CONFIG["embeddings"]["dimension"],
 )
 
 

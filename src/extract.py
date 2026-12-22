@@ -4,8 +4,10 @@ from pathlib import Path
 from llama_index.core.schema import Document
 from llama_index.readers.file import PyMuPDFReader
 
-PDF = Path("data/pdf/dell-poweredge-depannage-fr.pdf")
-SEUIL_PAGE_VIDE = 100  # en dessous, la page contient surtout des images, ou rien
+from config import CONFIG, RACINE
+
+PDF = RACINE / CONFIG["donnees"]["pdf"]
+SEUIL_PAGE_VIDE = CONFIG["donnees"]["seuil_page_vide"]
 
 
 def extraire_pages(pdf: Path) -> list[Document]:

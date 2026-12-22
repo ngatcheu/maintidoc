@@ -1,0 +1,30 @@
+# Configuration d'une expérience : tout réglage qui change un résultat est ici.
+# Les adresses et mots de passe restent dans les variables d'environnement.
+
+[donnees]
+pdf = "data/pdf/dell-poweredge-depannage-fr.pdf"
+seuil_page_vide = 100       # en dessous, la page contient surtout des images, ou rien
+
+[decoupage]
+taille_morceau = 512        # en tokens
+chevauchement = 80          # tokens répétés d'un morceau au suivant
+
+[embeddings]
+modele = "bge-m3"           # le même modèle vectorise les morceaux et les questions
+dimension = 1024            # taille des vecteurs de bge-m3
+table = "guide_depannage"   # LlamaIndex crée la table data_guide_depannage
+
+[recherche]
+k = 3                       # morceaux renvoyés : même rappel que 5, prompt plus court
+
+[generation]
+modele = "qwen2.5:3b"       # utilisé par answer.py
+prompt = "prompts/v2.txt"
+temperature = 0             # réponses factuelles et reproductibles
+contexte_max = 4096         # doit contenir les morceaux, la question et la réponse
+reponse_max = 500           # limite la réponse, au cas où le modèle boucle
+timeout_s = 600             # le calcul est lent sans GPU
+
+[evaluation]
+questions = "eval/questions.json"
+modeles = ["qwen2.5:3b", "qwen2.5:7b"]   # comparés dans Colab

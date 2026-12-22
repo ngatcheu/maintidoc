@@ -2,3 +2,5 @@
 .env
 data/
 __pycache__/
+eval/prompts*.json
+eval/runs/*/prompts.json

@@ -19,9 +19,13 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       # Ollama tourne déjà dans un autre projet Docker, exposé sur le port 11434
       OLLAMA_URL: http://host.docker.internal:11434
+      # Commit du code, enregistré avec chaque résultat (git est absent du conteneur)
+      GIT_COMMIT: ${GIT_COMMIT:-inconnu}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
+      - ./config.toml:/app/config.toml:ro
+      - ./prompts:/app/prompts:ro
       - ./src:/app/src
       - ./eval:/app/eval
       - ./data:/app/data:ro
