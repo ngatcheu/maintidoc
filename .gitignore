@@ -5,5 +5,8 @@ __pycache__/
 eval/prompts*.json
 eval/runs/*/prompts.json
 
+# Résultats obtenus avec du code non commité (scripts/experience.sh --essai)
+eval/runs/*-essai/
+
 # Support de cours, pas un élément du projet
 Slides et explications projet IA Yousfy.pdf

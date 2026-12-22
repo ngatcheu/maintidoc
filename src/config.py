@@ -9,11 +9,15 @@ Chaque résultat enregistre aussi le commit, pour savoir quel code l'a produit.
 """
 import hashlib
 import json
+import logging
 import os
 import subprocess
 import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Une ligne par appel HTTP à Ollama noie les résultats : seuls les problèmes restent affichés
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 RACINE = Path(__file__).resolve().parent.parent
 CONFIG = tomllib.loads((RACINE / "config.toml").read_text(encoding="utf-8"))
@@ -67,9 +71,19 @@ def identite() -> dict:
     }
 
 
+def est_essai() -> bool:
+    """Vrai si le code n'était pas commité : le résultat ne sera pas reproductible."""
+    commit = commit_git()
+    return commit == "inconnu" or commit.endswith("-dirty")
+
+
 def dossier_run() -> Path:
-    """Dossier des résultats de l'expérience courante : eval/runs/<empreinte>/."""
-    dossier = RACINE / "eval" / "runs" / EMPREINTE
+    """Dossier des résultats de l'expérience courante : eval/runs/<empreinte>/.
+
+    Un résultat obtenu avec du code non commité va dans eval/runs/<empreinte>-essai/ :
+    il ne peut pas écraser un résultat officiel, et git l'ignore.
+    """
+    dossier = RACINE / "eval" / "runs" / (EMPREINTE + ("-essai" if est_essai() else ""))
     dossier.mkdir(parents=True, exist_ok=True)
     return dossier
 

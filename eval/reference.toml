@@ -1,0 +1,4 @@
+# Expérience de référence : chaque nouvelle expérience lui est comparée par src/comparer.py.
+# Changer de référence est une décision : la commiter avec sa justification.
+
+empreinte = "c4a5749f"   # rappel 89 % à K=3, mesuré sur le commit a996b93
