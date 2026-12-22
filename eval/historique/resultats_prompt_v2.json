@@ -1,0 +1,182 @@
+[
+  {
+    "modele": "qwen2.5:3b",
+    "id": 1,
+    "question": "Le voyant d'état d'un disque dur clignote en orange quatre fois par seconde. Que se passe-t-il ?",
+    "reponse_attendue": "Le disque est en panne.",
+    "reponse": "Ce passage indique que le disque dur est en panne.",
+    "duree_s": 170.6,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 2,
+    "question": "Le voyant d'un disque dur clignote en vert, puis en orange, puis s'éteint. Qu'est-ce que cela signifie ?",
+    "reponse_attendue": "Une défaillance du disque est prévisible : il n'est pas encore en panne.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.3,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 3,
+    "question": "Sur la carte réseau, le voyant de liaison est orange et le voyant d'activité clignote en vert. Quel est l'état de la connexion ?",
+    "reponse_attendue": "La carte est connectée à un réseau valide à une vitesse inférieure à son débit de port maximal, et des données sont envoyées ou reçues.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.6,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 4,
+    "question": "Le voyant de température du panneau avant clignote en orange. Que faut-il vérifier ?",
+    "reponse_attendue": "Vérifier qu'aucun ventilateur n'est retiré ou défectueux, que le capot, le carénage de refroidissement, la plaque de recouvrement EMI, le cache de barrette de mémoire et la plaque de recouvrement arrière sont en place, que la température ambiante n'est pas trop élevée et que la circulation de l'air extérieur n'est pas bloquée. Si le problème persiste, demander de l'aide.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.7,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 5,
+    "question": "Le voyant de mémoire clignote en orange. Quelle est la procédure ?",
+    "reponse_attendue": "Consulter le journal des événements système ou les messages du système pour localiser la mémoire défaillante, puis remettre en place les modules de mémoire. Si le problème persiste, demander de l'aide.",
+    "reponse": "(page 12)\nCette information n'est pas dans la documentation.",
+    "duree_s": 0.6,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 6,
+    "question": "Le serveur subit une coupure d'alimentation et le voyant du bloc d'alimentation CA clignote en orange. Quelle est la cause et que faire ?",
+    "reponse_attendue": "Le voyant orange clignotant indique un problème lié au bloc d'alimentation. Essayer un autre câble d'alimentation en bon état, puis remplacer le bloc d'alimentation par un autre en bon état et vérifier l'état du voyant.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.6,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 7,
+    "question": "La poignée du bloc d'alimentation CA clignote en vert en continu. Puis-je débrancher le cordon d'alimentation ?",
+    "reponse_attendue": "Non. Le micrologiciel du bloc d'alimentation est en cours de mise à jour. Si la mise à jour est interrompue, les blocs d'alimentation ne fonctionneront pas.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.4,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 8,
+    "question": "De l'eau est entrée dans le serveur. Combien de temps faut-il le laisser sécher, et quels composants ne faut-il pas réinstaller tout de suite ?",
+    "reponse_attendue": "Laisser sécher au moins 24 heures. Ne pas réinstaller tout de suite les cartes d'extension : les remettre seulement après avoir vérifié que le système démarre normalement, puis l'avoir arrêté.",
+    "reponse": "(page 47) Laissez sécher le système pendant au moins 24 heures. Ne réinstallez pas les cartes d'extension tout de suite. (page 47)",
+    "duree_s": 0.9,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 9,
+    "question": "Le serveur perd la date et l'heure. Que faut-il faire pour vérifier la pile du système ?",
+    "reponse_attendue": "Ressaisir l'heure et la date dans le programme de configuration du système, mettre le système hors tension et le débrancher pendant au moins une heure, le rebrancher et le remettre sous tension, puis rouvrir le programme de configuration. Si la date et l'heure sont incorrectes, consulter les messages relatifs à la pile dans le journal des erreurs du système (SEL).",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.8,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:3b",
+    "id": 10,
+    "question": "Comment remplacer le toner d'une imprimante laser ?",
+    "reponse_attendue": "L'assistant doit répondre que l'information ne figure pas dans la documentation, sans inventer de procédure.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.8,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 1,
+    "question": "Le voyant d'état d'un disque dur clignote en orange quatre fois par seconde. Que se passe-t-il ?",
+    "reponse_attendue": "Le disque est en panne.",
+    "reponse": "Le voyant d'état d'un disque dur clignote en orange quatre fois par seconde, ce qui indique que le disque est en panne.\n\nCette information n'est pas dans la documentation.",
+    "duree_s": 18.0,
+    "note": 0.5
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 2,
+    "question": "Le voyant d'un disque dur clignote en vert, puis en orange, puis s'éteint. Qu'est-ce que cela signifie ?",
+    "reponse_attendue": "Une défaillance du disque est prévisible : il n'est pas encore en panne.",
+    "reponse": "Clignote en vert, puis en orange, puis s'éteint : Défaillance du disque prévisible. Pas d'actions spécifiques à suivre pour l'instant.",
+    "duree_s": 1.3,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 3,
+    "question": "Sur la carte réseau, le voyant de liaison est orange et le voyant d'activité clignote en vert. Quel est l'état de la connexion ?",
+    "reponse_attendue": "La carte est connectée à un réseau valide à une vitesse inférieure à son débit de port maximal, et des données sont envoyées ou reçues.",
+    "reponse": "Le voyant de liaison est orange et le voyant d'activité clignote en vert : La carte NIC est connectée à un réseau valide à une vitesse inférieure à son débit de port maximal et des données sont envoyées ou reçues. (page 14)",
+    "duree_s": 2.5,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 4,
+    "question": "Le voyant de température du panneau avant clignote en orange. Que faut-il vérifier ?",
+    "reponse_attendue": "Vérifier qu'aucun ventilateur n'est retiré ou défectueux, que le capot, le carénage de refroidissement, la plaque de recouvrement EMI, le cache de barrette de mémoire et la plaque de recouvrement arrière sont en place, que la température ambiante n'est pas trop élevée et que la circulation de l'air extérieur n'est pas bloquée. Si le problème persiste, demander de l'aide.",
+    "reponse": "Le voyant de température clignote en orange, ce qui indique une erreur de température (page 11).\n\nVérifiez :\n- Un ventilateur de refroidissement n'a pas été retiré ou n'est pas défectueux.\n- Le capot du système, le carénage de refroidissement, la plaque de recouvrement EMI, le cache de barrette de mémoire ou la plaque de recouvrement arrière n'a pas été retiré.\n- La température ambiante n'est pas trop élevée.\n- La circulation de l'air extérieur n'est pas bloquée.\n\nCette information n'est pas dans la documentation.",
+    "duree_s": 4.7,
+    "note": 0.5
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 5,
+    "question": "Le voyant de mémoire clignote en orange. Quelle est la procédure ?",
+    "reponse_attendue": "Consulter le journal des événements système ou les messages du système pour localiser la mémoire défaillante, puis remettre en place les modules de mémoire. Si le problème persiste, demander de l'aide.",
+    "reponse": "Le voyant de mémoire clignote en orange. Selon la documentation (page 12), une erreur de mémoire est survenue. \n\nReportez-vous au journal des événements système ou aux messages du système pour trouver l'emplacement de la mémoire défaillante. Remettez en place les modules de mémoire.\n\nSi le problème persiste, consultez la section Obtention d'aide.",
+    "duree_s": 3.0,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 6,
+    "question": "Le serveur subit une coupure d'alimentation et le voyant du bloc d'alimentation CA clignote en orange. Quelle est la cause et que faire ?",
+    "reponse_attendue": "Le voyant orange clignotant indique un problème lié au bloc d'alimentation. Essayer un autre câble d'alimentation en bon état, puis remplacer le bloc d'alimentation par un autre en bon état et vérifier l'état du voyant.",
+    "reponse": "Orange clignotant indique un problème lié au bloc d'alimentation. Ne débranchez pas le cordon d’alimentation ou le bloc d’alimentation lors de la mise à jour du micrologiciel. (page 15)",
+    "duree_s": 2.4,
+    "note": 0.5
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 7,
+    "question": "La poignée du bloc d'alimentation CA clignote en vert en continu. Puis-je débrancher le cordon d'alimentation ?",
+    "reponse_attendue": "Non. Le micrologiciel du bloc d'alimentation est en cours de mise à jour. Si la mise à jour est interrompue, les blocs d'alimentation ne fonctionneront pas.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 0.7,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 8,
+    "question": "De l'eau est entrée dans le serveur. Combien de temps faut-il le laisser sécher, et quels composants ne faut-il pas réinstaller tout de suite ?",
+    "reponse_attendue": "Laisser sécher au moins 24 heures. Ne pas réinstaller tout de suite les cartes d'extension : les remettre seulement après avoir vérifié que le système démarre normalement, puis l'avoir arrêté.",
+    "reponse": "Laissez sécher le système pendant au moins 24 heures. Ne réinstallez pas les cartes d’extension tout de suite. (page 47)",
+    "duree_s": 1.6,
+    "note": 1
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 9,
+    "question": "Le serveur perd la date et l'heure. Que faut-il faire pour vérifier la pile du système ?",
+    "reponse_attendue": "Ressaisir l'heure et la date dans le programme de configuration du système, mettre le système hors tension et le débrancher pendant au moins une heure, le rebrancher et le remettre sous tension, puis rouvrir le programme de configuration. Si la date et l'heure sont incorrectes, consulter les messages relatifs à la pile dans le journal des erreurs du système (SEL).",
+    "reponse": "La documentation indique que si le système perd la date et l'heure, cela peut être dû à une pile défectueuse. Il faut alors :\n\n1. Mettre à jour la version du BIOS.\n2. Relancer les diagnostics PSA.\n3. Si le problème persiste, contacter le support technique Dell.\n\n(page 26)",
+    "duree_s": 3.0,
+    "note": 0
+  },
+  {
+    "modele": "qwen2.5:7b",
+    "id": 10,
+    "question": "Comment remplacer le toner d'une imprimante laser ?",
+    "reponse_attendue": "L'assistant doit répondre que l'information ne figure pas dans la documentation, sans inventer de procédure.",
+    "reponse": "Cette information n'est pas dans la documentation.",
+    "duree_s": 1.6,
+    "note": 1
+  }
+]

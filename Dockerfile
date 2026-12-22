@@ -8,3 +8,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+
+# Un utilisateur sans privilèges, même uid que l'utilisateur WSL : les fichiers écrits
+# dans eval/ lui appartiennent, et une faille dans le code ne donne pas root
+RUN useradd --uid 1000 --create-home app
+USER app
