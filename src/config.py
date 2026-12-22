@@ -1,6 +1,10 @@
 """Configuration unique d'une expérience, lue dans config.toml.
 
-L'empreinte identifie une expérience : même configuration et même prompt = même empreinte.
+Deux empreintes :
+- l'empreinte d'index identifie le contenu de la base vectorielle : même PDF, même
+  découpage et même modèle d'embeddings = même index, donc pas besoin de réindexer ;
+- l'empreinte d'expérience identifie un résultat : même PDF, même configuration et
+  même prompt = même expérience.
 Chaque résultat enregistre aussi le commit, pour savoir quel code l'a produit.
 """
 import hashlib
@@ -14,15 +18,26 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 CONFIG = tomllib.loads((RACINE / "config.toml").read_text(encoding="utf-8"))
 PROMPT = (RACINE / CONFIG["generation"]["prompt"]).read_text(encoding="utf-8")
+PDF = RACINE / CONFIG["donnees"]["pdf"]
 
 
-def _calculer_empreinte() -> str:
-    """Hash court de la configuration et du texte du prompt."""
-    contenu = json.dumps(CONFIG, sort_keys=True, ensure_ascii=False) + PROMPT
+def _hash_court(*parties: object) -> str:
+    """Hash de 8 caractères ; les dictionnaires sont triés pour un résultat stable."""
+    contenu = "".join(
+        p if isinstance(p, str) else json.dumps(p, sort_keys=True, ensure_ascii=False)
+        for p in parties
+    )
     return hashlib.sha256(contenu.encode("utf-8")).hexdigest()[:8]
 
 
-EMPREINTE = _calculer_empreinte()
+# Le PDF est ignoré par git : son hash est la seule trace de la version utilisée
+PDF_SHA256 = hashlib.sha256(PDF.read_bytes()).hexdigest()
+
+# Le chemin du PDF n'entre pas dans l'empreinte d'index : seul son contenu compte
+EMPREINTE_INDEX = _hash_court(PDF_SHA256, CONFIG["decoupage"], CONFIG["embeddings"])
+TABLE = f"{CONFIG['embeddings']['table']}_{EMPREINTE_INDEX}"
+
+EMPREINTE = _hash_court(PDF_SHA256, CONFIG, PROMPT)
 
 
 def commit_git() -> str:
@@ -43,6 +58,9 @@ def identite() -> dict:
     """Ce qu'il faut enregistrer avec un résultat pour savoir d'où il vient."""
     return {
         "empreinte": EMPREINTE,
+        "empreinte_index": EMPREINTE_INDEX,
+        "table": TABLE,
+        "pdf_sha256": PDF_SHA256,
         "commit": commit_git(),
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "config": CONFIG,

@@ -4,9 +4,8 @@ from pathlib import Path
 from llama_index.core.schema import Document
 from llama_index.readers.file import PyMuPDFReader
 
-from config import CONFIG, RACINE
+from config import CONFIG, PDF
 
-PDF = RACINE / CONFIG["donnees"]["pdf"]
 SEUIL_PAGE_VIDE = CONFIG["donnees"]["seuil_page_vide"]
 
 

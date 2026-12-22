@@ -10,7 +10,7 @@ from llama_index.core import VectorStoreIndex
 from llama_index.core.schema import NodeWithScore
 
 from config import CONFIG, RACINE, dossier_run, identite
-from index import embed_model, vector_store
+from index import embed_model, vector_store, verifier_index
 
 QUESTIONS = RACINE / CONFIG["evaluation"]["questions"]
 K = CONFIG["recherche"]["k"]
@@ -71,6 +71,7 @@ def evaluer() -> None:
 
 
 if __name__ == "__main__":
+    verifier_index()
     if len(sys.argv) > 1:
         afficher(chercher(" ".join(sys.argv[1:])))
     else:

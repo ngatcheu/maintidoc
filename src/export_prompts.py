@@ -7,9 +7,11 @@ import json
 
 from answer import construire_contexte
 from config import PROMPT, RACINE, dossier_run, identite
+from index import verifier_index
 from search import QUESTIONS, chercher
 
 if __name__ == "__main__":
+    verifier_index()
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
     for q in questions:
         resultats = chercher(q["question"])
